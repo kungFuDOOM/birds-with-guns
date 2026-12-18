@@ -60,6 +60,35 @@ export function GameView() {
   const [hud, setHud] = useState<HudSnap>(initial);
 
   useEffect(() => {
+    // iOS Safari can still start a selection / callout from a long press even with
+    // user-select: none, so cancel selection, the callout menu and touch defaults.
+    const stop = (e: Event) => {
+      const t = e.target as HTMLElement | null;
+      if (t && t.closest("input, textarea, [contenteditable='true']")) return;
+      if (e.cancelable) e.preventDefault();
+    };
+    const opts: AddEventListenerOptions = { passive: false, capture: true };
+    document.addEventListener("selectstart", stop, opts);
+    document.addEventListener("contextmenu", stop, opts);
+    document.addEventListener("gesturestart", stop, opts);
+    // Only cancel touch defaults on the hold controls; menus keep normal taps/scroll.
+    const stopControlTouch = (e: TouchEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (!t || !t.closest("[data-touch-control]")) return;
+      if (e.cancelable) e.preventDefault();
+    };
+    document.addEventListener("touchstart", stopControlTouch, opts);
+    document.addEventListener("touchmove", stopControlTouch, opts);
+    return () => {
+      document.removeEventListener("selectstart", stop, opts);
+      document.removeEventListener("contextmenu", stop, opts);
+      document.removeEventListener("gesturestart", stop, opts);
+      document.removeEventListener("touchstart", stopControlTouch, opts);
+      document.removeEventListener("touchmove", stopControlTouch, opts);
+    };
+  }, []);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const game = createGame(canvas, setHud);

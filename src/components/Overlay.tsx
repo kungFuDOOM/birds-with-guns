@@ -310,7 +310,7 @@ export function Overlay({ hud, api }: Props) {
       </div>
 
       {/* Top-Right Action Buttons */}
-      <div className="pointer-events-auto absolute top-3 right-3 flex gap-2 sm:top-5 sm:right-5">
+      <div data-touch-control="" className="pointer-events-auto absolute top-3 right-3 flex gap-2 sm:top-5 sm:right-5">
         {playing || showPause ? (
           <Button
             variant="icon"
@@ -434,6 +434,7 @@ export function Overlay({ hud, api }: Props) {
       {showTouch ? (
         <>
           <div
+            data-touch-control=""
             className="pointer-events-auto absolute top-24 bottom-0 left-0 w-[44%] touch-none"
             onPointerDown={onPad}
             onPointerMove={onPad}
@@ -443,6 +444,7 @@ export function Overlay({ hud, api }: Props) {
             aria-hidden
           />
           <div
+            data-touch-control=""
             className="pointer-events-auto absolute top-24 bottom-0 right-0 w-[44%] touch-none"
             onPointerDown={onFire}
             onPointerMove={(e) => {
@@ -461,6 +463,7 @@ export function Overlay({ hud, api }: Props) {
           >
             <div
               ref={well}
+              data-touch-control=""
               className="pointer-events-auto relative mb-2 size-28 rounded-full border-2 border-fg/35 bg-surface/70 touch-none sm:size-32"
               onPointerDown={onStick}
               onPointerMove={onStick}
@@ -480,6 +483,7 @@ export function Overlay({ hud, api }: Props) {
             <div className="flex items-end gap-2.5">
               <button
                 type="button"
+                data-touch-control=""
                 className="pointer-events-auto mb-3 flex size-14 touch-none flex-col items-center justify-center rounded-full border-2 border-fg/30 bg-surface/85 text-xs font-semibold text-fg shadow-panel"
                 onPointerDown={onDash}
                 onPointerUp={endDash}
@@ -492,6 +496,7 @@ export function Overlay({ hud, api }: Props) {
               </button>
               <button
                 type="button"
+                data-touch-control=""
                 className="pointer-events-auto mb-3 size-[4.25rem] touch-none rounded-full border-2 border-fg/30 bg-accent text-sm font-semibold text-bg shadow-panel"
                 onPointerDown={onFire}
                 onPointerUp={endFire}

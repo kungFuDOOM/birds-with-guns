@@ -31,6 +31,36 @@
     height: 100%;
   }
 
+  /* Stop iOS Safari long-press text selection and the Copy / Look Up callout on game controls. */
+  html,
+  body,
+  #root,
+  #root *,
+  canvas,
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root,
+  #root *,
+  canvas,
+  button,
+  [role="button"] {
+    touch-action: none;
+  }
+
+  /* Menus may still scroll vertically on small screens. */
+  .overflow-y-auto,
+  .overflow-y-auto * {
+    touch-action: pan-y;
+  }
+
   html {
     background: var(--color-bg);
     color: var(--color-fg);

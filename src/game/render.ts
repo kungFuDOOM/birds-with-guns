@@ -325,7 +325,16 @@ function drawMinimap(ctx: CanvasRenderingContext2D, g: Game) {
   const size = g.viewW < 500 ? 86 : 112;
   const pad = 16;
   const mx = g.viewW - size - pad;
-  const my = g.viewW < 500 ? 64 : g.viewH - size - 36;
+  // Touch devices in landscape show Fire/Swoop in the bottom-right corner, so park
+  // the minimap under the top-right icon buttons (top 12px + 44px tall) instead.
+  const touchLandscape =
+    g.viewW >= g.viewH &&
+    typeof navigator !== "undefined" &&
+    (navigator.maxTouchPoints > 0 ||
+      (typeof window !== "undefined" &&
+        window.matchMedia("(pointer: coarse)").matches));
+  const my =
+    g.viewW < 500 ? 64 : touchLandscape ? 68 : g.viewH - size - 36;
   const scale = size / WORLD;
 
   ctx.save();
